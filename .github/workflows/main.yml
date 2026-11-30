@@ -65,10 +65,7 @@ jobs:
         with:
           name: spartan-api-test-results
           path: |
-            target/surefire-reports/
-            target/failsafe-reports/
-            target/site/jacoco/
-            target/cucumber-reports/
+            target/cucumber-reports/report.html
           if-no-files-found: ignore
 
       - name: Stop API
