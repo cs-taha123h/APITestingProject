@@ -61,6 +61,7 @@ TestingProject/
 
 ## Diagram layout
 
+```mermaid
 classDiagram
     direction TB
 
@@ -137,6 +138,7 @@ classDiagram
     AuthStepDefs --> LoginHelper : obtains token
     AuthStepDefs --> SearchSpartanHelper : searches Spartans
     SearchSpartanHelper --> LoginHelper : gets token
+```
 
 ## Perquisites 
 - Java
