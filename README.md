@@ -5,6 +5,60 @@
 This repository contains an API framework designed to test the spartan API and it endpoints
 The framework uses Java and cucumber to allow testing of the API endpoints.
 
+## Project file structure layout
+
+```
+TestingProject/
+│
+├── .github/
+│   └── workflows/
+│       └── main.yml
+│
+├── .idea/
+│
+├── .mvn/
+│
+├── src/
+│   │
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com.sparta.ta/
+│   │   │       └── Main.java
+│   │   │
+│   │   └── resources/
+│   │
+│   └── test/
+│       │
+│       ├── java/
+│       │   ├── AuthStepDefs/
+│       │   │
+│       │   └── runners/
+│       │       └── TestRunner.java
+│       │
+│       └── resources/
+│           │
+│           ├── EnvironmentFiles/
+│           │   └── environment.properties
+│           │
+│           └── Features/
+│               │
+│               ├── Auth/
+│               │   └── Auth.feature
+│               │
+│               ├── Courses/
+│               │   ├── course.feature
+│               │   └── coursesList.feature
+│               │
+│               └── Spartans/
+│                   ├── SpartanDelete.feature
+│                   ├── SpartanGet.feature
+│                   ├── SpartanPost.feature
+│                   ├── SpartanPut.feature
+│                   └── spartansGet.feature
+│
+└── README.md
+```
+
 ## Perquisites 
 - Java
 - Docker
