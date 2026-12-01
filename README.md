@@ -59,6 +59,85 @@ TestingProject/
 └── README.md
 ```
 
+## Diagram layout
+
+classDiagram
+    direction TB
+
+    class TestRunner {
+        +CucumberOptions
+        +features
+        +glue
+        +plugin
+        +RunWith(Cucumber.class)
+    }
+
+    class AuthStepDefs {
+        -String API
+        -RequestSpecification request
+        -Response response
+        -ObjectMapper mapper
+        -String basePath
+        -LoginHelper loginHelper
+        -SearchSpartanHelper searchSpartan
+        +prepareApi()
+        +IamOnTheApi(api)
+        +myUsernameIsAndPasswordIs(username, password)
+        +iSubmitMyRequestAsAPost()
+        +iSubmitMyRequestAsAGet()
+        +myResponseShouldBeStatusCode(statusCode)
+        +iHaveAValidAuthorisationToken()
+        +iSubmitMyRequestAsAPut()
+        +iSubmitMyRequestAsADelete()
+        +theSpartanDetailsShouldBeUpdated()
+    }
+
+    class LoginHelper {
+        -Response response
+        -String API
+        -RequestSpecification request
+        -ObjectMapper mapper
+        +LoginHelper(api)
+        +login(username, password)
+        +postRequest()
+        +getToken()
+    }
+
+    class SearchSpartanHelper {
+        -Response response
+        -String API
+        -RequestSpecification request
+        -ObjectMapper mapper
+        -LoginHelper loginHelper
+        +SearchSpartanHelper(API)
+        +searchFor(spartanID)
+    }
+
+    class CucumberFeatures {
+        <<Feature Files>>
+        Auth.feature
+        course.feature
+        coursesList.feature
+        SpartanGet.feature
+        SpartanPost.feature
+        SpartanPut.feature
+        SpartanDelete.feature
+        spartansGet.feature
+    }
+
+    class EnvironmentProperties {
+        <<Configuration>>
+        environment.properties
+        +API
+    }
+
+    TestRunner --> CucumberFeatures : executes
+    TestRunner --> AuthStepDefs : glue
+    AuthStepDefs --> EnvironmentProperties : loads API
+    AuthStepDefs --> LoginHelper : obtains token
+    AuthStepDefs --> SearchSpartanHelper : searches Spartans
+    SearchSpartanHelper --> LoginHelper : gets token
+
 ## Perquisites 
 - Java
 - Docker
