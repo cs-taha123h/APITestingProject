@@ -53,4 +53,8 @@ you can run individual feature files such as the Auth.feature or you can run all
 - Expected result: Explanation of what the result should be and this should also be backed up with either the swagger UI stating that it should return X value or something else showing the current result is NOT the expected result.
 - It should also have the status of the defect, whether the defect still exists or not.
 
+### Project board
+
+The link to the project board can be found [here.](https://trello.com/invite/b/6b0ea1725824996b4f505089/ATTI9e160f0e341283ebee20c6ab05e6edcdBD8F3B47/spartaprojectone)
+
 
